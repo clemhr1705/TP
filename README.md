@@ -11,6 +11,7 @@ Projet réalisé dans le cadre du TP « Utiliser GitHub pour gérer et suivre un
 - Créer une matière avec sa note et son coefficient
 - Menu et saisie au clavier
 - Enregistrement et affichage de plusieurs matières
+- Calcul de la moyenne pondérée
 
 ## Technologies utilisées
 - Java

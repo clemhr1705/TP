@@ -12,6 +12,7 @@ public class Main {
             System.out.println();
             System.out.println("1. Ajouter une matiere");
             System.out.println("2. Afficher les matieres");
+            System.out.println("3. Calculer la moyenne");
             System.out.println("0. Quitter");
             System.out.print("Votre choix : ");
             choix = Integer.parseInt(clavier.nextLine());
@@ -32,11 +33,28 @@ public class Main {
                 for (Matiere m : matieres) {
                     System.out.println(m);
                 }
+            } else if (choix == 3) {
+                if (matieres.isEmpty()) {
+                    System.out.println("Aucune matiere enregistree.");
+                } else {
+                    System.out.println("Moyenne ponderee : " + calculerMoyenne(matieres) + "/20");
+                }
             } else if (choix != 0) {
                 System.out.println("Choix inconnu.");
             }
         } while (choix != 0);
 
         System.out.println("Au revoir !");
+    }
+
+    // Somme des (note x coefficient) divisee par la somme des coefficients
+    private static double calculerMoyenne(ArrayList<Matiere> matieres) {
+        double total = 0;
+        int totalCoefficients = 0;
+        for (Matiere m : matieres) {
+            total += m.getNote() * m.getCoefficient();
+            totalCoefficients += m.getCoefficient();
+        }
+        return total / totalCoefficients;
     }
 }
