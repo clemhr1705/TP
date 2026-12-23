@@ -19,7 +19,7 @@ Projet réalisé dans le cadre du TP « Utiliser GitHub pour gérer et suivre un
 - Git et GitHub
 
 ## Lancer le programme
-    javac Main.java Matiere.java
+    cd src && javac Main.java Matiere.java
     java Main
 
 Les notes ne sont pas conservées à la fermeture du programme.
