@@ -14,16 +14,24 @@ public class Main {
             System.out.println("2. Afficher les matieres");
             System.out.println("3. Calculer la moyenne");
             System.out.println("0. Quitter");
-            System.out.print("Votre choix : ");
-            choix = Integer.parseInt(clavier.nextLine());
+            choix = lireEntier(clavier, "Votre choix : ");
 
             if (choix == 1) {
                 System.out.print("Nom de la matiere : ");
                 String nom = clavier.nextLine();
-                System.out.print("Note sur 20 : ");
-                double note = Double.parseDouble(clavier.nextLine());
-                System.out.print("Coefficient : ");
-                int coefficient = Integer.parseInt(clavier.nextLine());
+
+                double note = lireNombre(clavier, "Note sur 20 : ");
+                while (note < 0 || note > 20) {
+                    System.out.println("La note doit etre entre 0 et 20.");
+                    note = lireNombre(clavier, "Note sur 20 : ");
+                }
+
+                int coefficient = lireEntier(clavier, "Coefficient : ");
+                while (coefficient <= 0) {
+                    System.out.println("Le coefficient doit etre positif.");
+                    coefficient = lireEntier(clavier, "Coefficient : ");
+                }
+
                 matieres.add(new Matiere(nom, note, coefficient));
                 System.out.println("Matiere ajoutee.");
             } else if (choix == 2) {
@@ -56,5 +64,29 @@ public class Main {
             totalCoefficients += m.getCoefficient();
         }
         return total / totalCoefficients;
+    }
+
+    // Redemande la saisie tant que ce n'est pas un nombre entier
+    private static int lireEntier(Scanner clavier, String message) {
+        while (true) {
+            System.out.print(message);
+            try {
+                return Integer.parseInt(clavier.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Veuillez saisir un nombre entier.");
+            }
+        }
+    }
+
+    // Accepte 12.5 comme 12,5
+    private static double lireNombre(Scanner clavier, String message) {
+        while (true) {
+            System.out.print(message);
+            try {
+                return Double.parseDouble(clavier.nextLine().trim().replace(',', '.'));
+            } catch (NumberFormatException e) {
+                System.out.println("Veuillez saisir un nombre.");
+            }
+        }
     }
 }
